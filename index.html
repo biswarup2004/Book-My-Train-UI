@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrainBooker - Find Your Perfect Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-train"></i>
+                <span>TrainBooker</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Search</a>
+                <a href="#trains" class="nav-link">All Trains</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Perfect Train Journey</h1>
+                <p class="hero-subtitle">Search, compare, and book trains across India with ease</p>
+                
+                <!-- Search Form -->
+                <div class="search-card">
+                    <div class="search-tabs">
+                        <button class="tab-btn active" data-tab="by-name">
+                            <i class="fas fa-map-marker-alt"></i>
+                            By Station Name
+                        </button>
+                        <button class="tab-btn" data-tab="by-code">
+                            <i class="fas fa-code"></i>
+                            By Station Code
+                        </button>
+                    </div>
+
+                    <!-- Search by Name Form -->
+                    <form class="search-form active" id="search-by-name">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="source-name">From</label>
+                                <div class="input-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" id="source-name" placeholder="Enter source station" list="stations-list">
+                                    <datalist id="stations-list"></datalist>
+                                </div>
+                            </div>
+                            <div class="swap-btn" onclick="swapStations('name')">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="dest-name">To</label>
+                                <div class="input-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" id="dest-name" placeholder="Enter destination station" list="stations-list">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            Search Trains
+                        </button>
+                    </form>
+
+                    <!-- Search by Code Form -->
+                    <form class="search-form" id="search-by-code">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="source-code">From Code</label>
+                                <div class="input-group">
+                                    <i class="fas fa-code"></i>
+                                    <input type="text" id="source-code" placeholder="e.g., HWH" maxlength="5">
+                                </div>
+                            </div>
+                            <div class="swap-btn" onclick="swapStations('code')">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="dest-code">To Code</label>
+                                <div class="input-group">
+                                    <i class="fas fa-code"></i>
+                                    <input type="text" id="dest-code" placeholder="e.g., NDLS" maxlength="5">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            Search Trains
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results">
+        <div class="container">
+            <div class="section-header">
+                <h2>Search Results</h2>
+                <div class="results-info">
+                    <span id="results-count">0 trains found</span>
+                </div>
+            </div>
+            <div class="results-container">
+                <div class="loading-spinner" id="loading">
+                    <div class="spinner"></div>
+                    <p>Searching for trains...</p>
+                </div>
+                <div class="results-list" id="results-list"></div>
+                <div class="no-results" id="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>No trains found</h3>
+                    <p>Try searching with different stations or check your spelling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Trains Section -->
+    <section class="trains-section" id="trains">
+        <div class="container">
+            <div class="section-header">
+                <h2>All Available Trains</h2>
+                <p>Browse through our complete train network</p>
+            </div>
+            <div class="trains-grid" id="trains-grid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading trains...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-train"></i>
+                        <span>TrainBooker</span>
+                    </div>
+                    <p>Your trusted partner for train travel across India</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Search Trains</a></li>
+                        <li><a href="#trains">All Trains</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-111-139</li>
+                        <li><i class="fas fa-envelope"></i> help@trainbooker.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TrainBooker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
